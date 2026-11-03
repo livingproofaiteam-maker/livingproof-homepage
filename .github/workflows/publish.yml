@@ -1,0 +1,88 @@
+name: publish
+
+# Publishing workflow for the public homepage repository. In the company repository this file is a
+# template under site-candidate/homepage-repo/ and never runs (GitHub only reads the root
+# .github/workflows).
+#
+# Gates, in order:
+#   1. gate job (no secrets): leak check, then BOSS's approval line for this commit + workflow digest.
+#   2. publish job: Environment homepage-production (main only, Required reviewers, no admin bypass).
+#      Repeats the checks, makes sure the Pages project is direct-upload (no Git), refuses an approval
+#      or a commit that was already published, then uploads index.html and img/ only.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: homepage-publish
+  cancel-in-progress: false
+
+env:
+  APPROVAL_ISSUE: "1"
+  PAGES_PROJECT: livingproof
+  WRANGLER_VERSION: 4.151.2
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Leak check
+        run: node scripts/scan-public.mjs .
+      - name: Read approval comments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/${{ github.repository }}/issues/${APPROVAL_ISSUE}/comments?per_page=100" > "$RUNNER_TEMP/comments.json"
+      - name: Check approval for this commit and workflow
+        run: node scripts/verify-approval.mjs "$RUNNER_TEMP/comments.json"
+
+  publish:
+    needs: gate
+    runs-on: ubuntu-latest
+    environment: homepage-production
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Leak check
+        run: node scripts/scan-public.mjs .
+      - name: Read approval comments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/${{ github.repository }}/issues/${APPROVAL_ISSUE}/comments?per_page=100" > "$RUNNER_TEMP/comments.json"
+      - name: Check approval again
+        run: node scripts/verify-approval.mjs "$RUNNER_TEMP/comments.json"
+      - name: Make sure the Pages project is direct upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/cloudflare-pages.mjs ensure-project
+      - name: Read earlier deployments
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/cloudflare-pages.mjs list-deployments "$RUNNER_TEMP/deployments.json"
+      - name: Check the approval was not used and the commit was not published
+        id: approval
+        run: node scripts/verify-approval.mjs "$RUNNER_TEMP/comments.json" "$RUNNER_TEMP/deployments.json"
+      - name: Upload the page only
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          APPROVAL_ID: ${{ steps.approval.outputs.approval_id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          cp index.html "$RUNNER_TEMP/site/"
+          cp -r img "$RUNNER_TEMP/site/img"
+          npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy "$RUNNER_TEMP/site" \
+            --project-name "$PAGES_PROJECT" --branch main \
+            --commit-hash "$GITHUB_SHA" --commit-message "approval-comment:${APPROVAL_ID}" --commit-dirty=false > /dev/null
+          echo "published commit $GITHUB_SHA"
