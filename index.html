@@ -48,6 +48,12 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .entrance .center{align-self:end;display:grid;gap:8px;justify-items:center;text-align:center;padding-bottom:2.5rem}
 .entrance .center span{display:inline-block}
 .entrance .btn{justify-self:end;background:#0007}
+/* Intro: while JavaScript runs it, the entrance covers the screen, pans once, then fades out and is removed. */
+html.intro-on body{overflow:hidden}
+html.intro-on .entrance{position:fixed;inset:0;height:auto;min-height:0;z-index:50;transition:opacity .9s ease,visibility 0s linear .9s}
+html.intro-on .entrance.leaving{opacity:0;visibility:hidden}
+.entrance[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){html.intro-on .entrance{transition:none}}
 .logo{font-family:var(--logo);font-size:1.7rem;line-height:1.1;color:var(--text)}
 .tag{font-size:.74rem;color:var(--muted);letter-spacing:.08em}
 .welcome{font-size:.7rem;letter-spacing:.26em;color:var(--muted)}
@@ -181,6 +187,7 @@ footer .in{padding-block:30px 46px;display:grid;gap:4px}
 .contact button{font:inherit;font-size:.76rem;color:var(--text);background:transparent;border:1px solid var(--gold);border-radius:999px;padding:2px 14px;cursor:pointer}
 footer small{color:var(--muted);font-size:.72rem;margin-top:14px}
 </style>
+<script>document.documentElement.classList.add("intro-on");</script>
 </head>
 <body>
 
@@ -370,6 +377,22 @@ footer small{color:var(--muted);font-size:.72rem;margin-top:14px}
   <small>© 2026 LivingProof AI Company</small>
 </div></footer>
 
+<script>
+/* 冒頭：オフィスの画像が左から右へ流れ終わったら（約9秒）、自動でフェードアウトして本体を出す。ボタンで先に進むこともできる。 */
+(function(){var root=document.documentElement,e=document.querySelector(".entrance");
+  if(!e||!root.classList.contains("intro-on"))return;
+  var done=false,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function end(){root.classList.remove("intro-on");e.hidden=true;window.scrollTo(0,0);}
+  function finish(){if(done)return;done=true;e.classList.add("leaving");
+    var t=setTimeout(end,reduce?0:1000);
+    e.addEventListener("transitionend",function(ev){if(ev.target===e&&ev.propertyName==="opacity"){clearTimeout(t);end();}});}
+  var pan=e.querySelector(".pan");
+  if(pan&&!reduce)pan.addEventListener("animationend",finish,{once:true});
+  setTimeout(finish,reduce?2500:10000);
+  var btn=e.querySelector(".btn");
+  if(btn)btn.addEventListener("click",function(ev){ev.preventDefault();finish();});
+})();
+</script>
 <script>
 /* ガチャピンの年齢：2026年に13歳。日本時間の1月1日に1つ増える（誕生日が分かれば、その日に変える）。 */
 (function(){var el=document.getElementById("gachapin-age");if(!el)return;
