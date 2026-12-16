@@ -1,0 +1,40 @@
+/* Plain HQ pages (company, privacy): navy header, warm paper, one reading column. */
+:root{--navy:#0f2a3b;--teal:#1aa394;--cream:#f7f3ec;--ink:#1d2a33;--muted:#5b6770;--line:#ddd6ca;
+  --serif:"Shippori Mincho","Noto Serif JP","Yu Mincho",serif;--sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;color-scheme:light}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.9;letter-spacing:.03em}
+img{max-width:100%;height:auto}
+a{color:#0e7f73}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.in{max-width:52rem;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.draft{background:#fff3c4;color:#5b4300;font-size:.76rem;text-align:center;padding-block:5px}
+header.top{background:var(--navy);color:#fff}
+header.top .in{max-width:64rem;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+header.top img{height:32px!important;width:auto;display:block}
+header.top nav{display:flex;gap:22px;font-size:.86rem}
+header.top nav a{color:#fff;text-decoration:none;padding-bottom:3px}
+header.top nav a[aria-current]{border-bottom:3px solid var(--teal)}
+.crumb{background:#efe9df;font-size:.8rem;color:var(--muted)}
+.crumb .in{max-width:64rem;padding-block:6px}
+.crumb a{color:inherit;text-decoration:none}
+.page{padding-block:44px 64px}
+h1{font-family:var(--serif);font-size:clamp(1.7rem,6vw,2.3rem);color:var(--navy);margin:0;letter-spacing:.08em}
+.rule{display:block;width:56px;height:3px;background:var(--teal);margin:16px 0 28px}
+.table{margin:0;border-top:1px solid var(--navy)}
+.table div{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:16px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.table dt{font-weight:700;color:var(--navy)}
+.table dd{margin:0;min-width:0}
+.table ul{margin:0;padding-left:1.1em}
+.mail{font-family:ui-monospace,monospace;user-select:all;word-break:break-all}
+.copy{font:inherit;font-size:.78rem;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:4px;padding:0 10px;cursor:pointer;margin-left:6px}
+.links{margin-top:22px}
+.prose h2{font-size:1.1rem;color:var(--navy);margin:30px 0 8px}
+.prose p,.prose li{font-size:.95rem}
+.prose ul{padding-left:1.2em}
+.date{color:var(--muted);margin-top:26px}
+footer{background:var(--navy);color:#c9d4db;padding-block:16px 22px;font-size:.84rem}
+footer .in{max-width:64rem;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+footer img{height:26px!important;width:auto}
+footer a{color:#fff}
+@media (max-width:620px){header.top nav{display:none}.table div{grid-template-columns:1fr;gap:2px}}

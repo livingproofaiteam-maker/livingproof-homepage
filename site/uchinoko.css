@@ -1,0 +1,57 @@
+/* うちのこ印: shared look for the three pages (warm linen paper, terracotta and deep brown, Mincho headings). */
+:root{
+  --terra:#C6532C;
+  --terra-dk:#a8441f;
+  --brown:#4a2614;
+  --paper:#f8f1e7;
+  --paper2:#f1e6d6;
+  --sage:#9aa86e;
+  --ink:#3b2b21;
+  --muted:#76635a;
+  --line:#e2d5c3;
+  --serif:"Shippori Mincho","Noto Serif JP","Yu Mincho",serif;
+  --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.95;letter-spacing:.04em}
+img{max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.5;text-wrap:balance;color:var(--brown)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.in{max-width:64rem;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.nw{white-space:nowrap}
+.rule{display:block;width:44px;height:2px;background:var(--terra)}
+.draft{background:#fff3c4;color:#5b4300;font-size:.76rem;text-align:center;padding-block:5px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(90deg,var(--terra),var(--terra-dk));color:#fff;font-family:var(--serif);text-decoration:none;border-radius:999px;padding:12px 32px;font-size:1rem;letter-spacing:.1em;border:0}
+.btn::after{content:"›"}
+.note{font-size:.78rem;color:var(--muted)}
+
+header.top{background:#fbf6ee;border-bottom:1px solid var(--line)}
+header.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+header.top img{height:46px!important;width:auto;display:block}
+header.top nav{display:flex;align-items:center;font-family:var(--serif);font-size:.9rem}
+header.top nav a{text-decoration:none;padding:4px 16px}
+header.top nav a+a::before{content:"/";color:#b9a796;margin-right:16px;margin-left:-16px;position:relative;left:-6px}
+header.top nav a[aria-current]{color:var(--terra);border-bottom:2px solid var(--terra)}
+.crumb{font-size:.76rem;color:var(--muted)}
+.crumb .in{padding-block:8px}
+.crumb a{text-decoration:none}
+
+footer.bottom{background:var(--terra);color:#fff;padding-block:26px 30px}
+footer.bottom .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer.bottom img{height:52px!important;width:auto;display:block}
+footer.bottom small{font-family:var(--serif);letter-spacing:.1em}
+
+.news{padding-block:40px 56px}
+.news h2{font-size:1.5rem;letter-spacing:.16em;margin-bottom:14px}
+.news ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--brown)}
+.news li{display:grid;grid-template-columns:8.5rem 1fr;gap:14px;padding:16px 4px;border-bottom:1px solid var(--line);font-size:.94rem}
+.news time{font-family:var(--serif);color:var(--terra)}
+.chip{display:inline-block;font-size:.72rem;padding:0 8px;margin-right:6px;background:#f3dccf;color:#8a3519;border-radius:3px}
+
+@media (max-width:680px){header.top nav{display:none}.news li{grid-template-columns:1fr;gap:2px}}
