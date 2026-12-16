@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>モノエラ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+/* Layout follows the BOSS's second Monoera design: PR bar, navy diagonal hero, three photo theme tiles,
+   Riku's select-note (filled from notes.json), a navy Riku band with his portrait, three promises, news. */
+:root{
+  --navy:#09273D;
+  --lime:#8FD000;
+  --lime-dk:#6fa300;
+  --paper:#f8f6f1;
+  --card:#ffffff;
+  --ink:#14222d;
+  --muted:#58656f;
+  --line:#e2e4e1;
+  --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.85;letter-spacing:.02em}
+img{max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+[hidden]{display:none!important}
+.in{max-width:68rem;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.nw{white-space:nowrap}
+.draft{background:#fff3c4;color:#5b4300;font-size:.76rem;text-align:center;padding-block:5px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.pr{background:var(--navy);color:#e3ebf1;font-size:.8rem;text-align:center;padding-block:6px}
+.pr b{color:var(--lime);margin-right:6px}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--lime);color:var(--navy);font-weight:900;text-decoration:none;border-radius:6px;padding:14px 30px;font-size:1.02rem}
+.btn::after{content:"›";font-size:1.3em;line-height:1}
+.sub-link{display:inline-flex;gap:10px;color:#fff;text-decoration:none;font-size:.92rem;border-bottom:1px solid #fff;padding-bottom:2px}
+.sub-link::after{content:"›"}
+.h2{font-size:clamp(1.4rem,5vw,1.9rem);font-weight:900;color:var(--navy);display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.h2::before{content:"";width:28px;height:8px;background:var(--lime);transform:skewX(-35deg);flex:none}
+
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+header.top img{height:44px!important;width:auto;display:block}
+header.top nav{display:flex;gap:10px;font-size:.92rem;font-weight:700}
+header.top nav a{text-decoration:none}
+header.top nav span{color:#9aa4ab}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .photo{position:relative;aspect-ratio:4/3;max-width:100%;background:url("img/mo-hero.jpg") right center/cover no-repeat}
+.hero .copy{position:relative;z-index:2;padding-block:30px 40px;display:grid;gap:18px;justify-items:start}
+.hero h1{font-size:clamp(2rem,8vw,3.3rem);font-weight:900}
+.hero p{font-size:1.02rem;opacity:.94}
+
+/* themes */
+.themes{padding-block:48px 10px}
+.tiles{display:grid;gap:12px}
+.tile{position:relative;display:block;border-radius:10px;overflow:hidden;aspect-ratio:16/9;max-width:100%;background:center/cover no-repeat;text-decoration:none;color:#fff}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#0009 100%)}
+.tile span{position:absolute;z-index:1;left:18px;right:18px;bottom:12px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:1.3rem}
+.tile span::after{content:"›";font-size:1.5rem}
+.tile small{position:absolute;z-index:1;right:12px;top:10px;background:#fffffff0;color:var(--navy);font-size:.7rem;font-weight:700;border-radius:4px;padding:0 8px}
+
+/* select note */
+.notes{padding-block:42px 56px}
+.notebox{background:var(--card);border-radius:12px;box-shadow:0 1px 6px #0000000f;padding:16px;display:grid;gap:18px}
+.feature{display:grid;gap:16px;align-items:center}
+.feature .pic{aspect-ratio:16/11;max-width:100%;background:#e8ece6 center/cover no-repeat;position:relative}
+.feature .pic small{position:absolute;left:8px;top:8px;background:#fff;font-size:.7rem;padding:1px 8px}
+.feature h3{font-size:clamp(1.3rem,4.6vw,1.7rem);font-weight:900;color:var(--navy)}
+.feature p{font-size:.9rem;color:#3c4851;margin-block:8px 14px}
+.side{display:grid;gap:12px;align-content:start}
+.mini{display:grid;grid-template-columns:5.5rem 1fr;gap:12px;align-items:center;text-decoration:none}
+.mini .pic{aspect-ratio:1;max-width:100%;background:#e8ece6 center/cover no-repeat;border-radius:4px}
+.mini b{font-size:.92rem;color:var(--navy);line-height:1.45;display:block}
+.mini i{font-style:normal;display:inline-block;margin-top:6px;font-size:.72rem;background:#f0f1ee;border-radius:4px;padding:1px 10px}
+.wait{display:grid;gap:8px;justify-items:start;padding:8px}
+.wait b{font-size:1.15rem;color:var(--navy)}
+.wait p{font-size:.9rem;color:var(--muted)}
+.sample{font-size:.78rem;color:#4a5f00;background:#eef8da;border-radius:6px;padding:6px 10px}
+
+/* Riku band */
+.riku{background:var(--navy);color:#fff;display:grid;position:relative;overflow:hidden}
+.riku .face{aspect-ratio:4/3;max-width:100%;background:url("img/riku-large.jpg") center 22%/cover no-repeat;position:relative}
+.riku .face::before{content:"";position:absolute;left:-30px;top:18px;width:140px;height:44px;background:var(--lime);transform:rotate(-38deg)}
+.riku .say{padding-block:34px 40px;display:grid;gap:14px;justify-items:start}
+.riku .role{font-weight:900;border-bottom:3px solid var(--lime);padding-bottom:2px}
+.riku h2{font-size:clamp(1.7rem,6.6vw,2.6rem);font-weight:900}
+.riku p{opacity:.94}
+.riku .small{font-size:.84rem;opacity:.85}
+
+/* promises */
+.promise{padding-block:34px;background:var(--paper)}
+.promise ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.promise li{display:grid;grid-template-columns:3.2rem 1fr;gap:14px;align-items:start}
+.promise svg{width:3rem;height:3rem}
+.promise b{color:var(--navy);font-size:1.1rem;font-weight:900;display:block}
+.promise span{font-size:.86rem;color:var(--muted)}
+
+/* news */
+.news{padding-block:20px 56px}
+.news ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--navy);background:#fff}
+.news li{display:grid;grid-template-columns:8.5rem 1fr;gap:14px;padding:16px 14px;border-bottom:1px solid var(--line);font-size:.94rem}
+.news time{color:var(--navy);font-weight:700;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:.7rem;font-weight:700;padding:0 8px;margin-right:6px;background:#eef1f3;color:var(--navy)}
+
+footer{background:var(--navy);color:#fff;padding-block:16px 24px;font-size:.86rem}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+footer b{font-weight:900}
+
+@media (max-width:640px){header.top nav{display:none}.news li{grid-template-columns:1fr;gap:2px}}
+@media (min-width:880px){
+  .hero{min-height:32rem}
+  .hero .photo{position:absolute;inset:0 0 0 30%;aspect-ratio:auto}
+  .hero::before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:52%;background:var(--navy);clip-path:polygon(0 0,100% 0,60% 100%,0 100%)}
+  .hero .copy{padding-block:70px 70px}
+  .hero .copy > *{max-width:30rem}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .notebox{grid-template-columns:2.1fr 1fr;padding:18px 22px;gap:24px}
+  .feature{grid-template-columns:1.05fr 1fr}
+  .side{border-left:1px solid var(--line);padding-left:22px}
+  .riku{grid-template-columns:47% 53%}
+  .riku .face{aspect-ratio:auto;min-height:27rem}
+  .riku .say{padding:54px max(18px,calc((100vw - 68rem)/2 + 18px)) 54px 40px}
+  .promise ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+  .promise li{padding-inline:28px;border-left:1px solid #cdd3cf}
+  .promise li:first-child{border-left:0;padding-left:0}
+}
+</style>
+</head>
+<body>
+<div class="draft">下書き（公開前）：商品・テーマの写真はデザイン画像から仮に切り出したものです。</div>
+<div class="pr"><b>PR</b>｜ 広告リンクを含む商品紹介サイトです（予定）</div>
+<header class="top">
+  <div class="in">
+    <a href="index.html" aria-label="LivingProof 本部へ"><img src="img/monoera_horizontal_color.svg" alt="モノエラ" width="1200" height="300"></a>
+    <nav aria-label="メニュー"><a href="#themes">テーマから探す</a><span>/</span><a href="#riku">選び方</a><span>/</span><a href="#notes">リクのノート</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h-hero">
+  <div class="photo" role="img" aria-label="デスクライト、ステンレスのボトル、白い保存容器が台に並ぶ（商品イメージ）"></div>
+  <div class="in copy">
+    <h1 id="h-hero"><span class="nw">その「これ、</span><br><span class="nw">いいかも」に、</span><br>理由を。</h1>
+    <p>暮らしに役立つモノを、<br>AI担当リクが調べて紹介します。</p>
+    <a class="btn" href="#themes">テーマから探す</a>
+    <a class="sub-link" href="#riku">リクの選び方を知る</a>
+  </div>
+</section>
+
+<section class="themes" id="themes" aria-labelledby="h-themes">
+  <div class="in">
+    <h2 class="h2" id="h-themes">今の暮らし、どこを変えたい？</h2>
+    <div class="tiles">
+      <a class="tile" href="#notes" style="background-image:url('img/mo-c1.jpg')"><small>準備中</small><span>暮らしを整える</span></a>
+      <a class="tile" href="#notes" style="background-image:url('img/mo-c2.jpg')"><small>準備中</small><span>仕事を助ける</span></a>
+      <a class="tile" href="#notes" style="background-image:url('img/mo-c3.jpg')"><small>準備中</small><span>毎日を楽しむ</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="notes" id="notes" aria-labelledby="h-notes">
+  <div class="in">
+    <h2 class="h2" id="h-notes">リクのセレクトノート</h2>
+    <p class="sample" id="notes-sample" hidden>これは表示の見本です。記事と商品は架空です。</p>
+    <div class="notebox" id="notebox">
+      <div class="wait">
+        <b>最初のノートを、準備しています。</b>
+        <p>リクがテーマごとにモノを調べ、選んだ理由と気になる点をまとめています。公開したら、ここに並びます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="riku" id="riku" aria-labelledby="h-riku">
+  <div class="face" role="img" aria-label="AI担当のリク"></div>
+  <div class="say">
+    <span class="role">AI担当 リク</span>
+    <h2 id="h-riku">おすすめするなら、<br>気になる点まで。</h2>
+    <p>良いところだけで選ぶのは、ちょっと心配ですよね。僕は、使う場面や気になる点も調べてお伝えします。</p>
+    <p class="small">実際に使った感想ではなく、調べた情報をもとに紹介します。</p>
+    <a class="btn" href="#promise">リクの選び方を見る</a>
+  </div>
+</section>
+
+<section class="promise" id="promise" aria-label="リクの選び方">
+  <div class="in">
+    <ul>
+      <li><svg viewBox="0 0 48 48" fill="none" stroke="#09273D" stroke-width="2.6" aria-hidden="true"><rect x="9" y="12" width="30" height="19" rx="2"/><path d="M4 36h40" stroke="#8FD000"/></svg><div><b>使う場面</b><span>どんなシーンで役立つかを、分かりやすく紹介。</span></div></li>
+      <li><svg viewBox="0 0 48 48" fill="none" stroke="#09273D" stroke-width="2.6" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M15 24l6 6 13-13" stroke="#8FD000" stroke-width="3.4"/></svg><div><b>良い点と注意点</b><span>魅力と、気になる点の両方をていねいに整理。</span></div></li>
+      <li><svg viewBox="0 0 48 48" fill="none" stroke="#09273D" stroke-width="2.6" aria-hidden="true"><path d="M24 8 6 17l18 9 18-9z"/><path d="M6 24l18 9 18-9" stroke="#8FD000"/><path d="M6 31l18 9 18-9"/></svg><div><b>情報の出どころ</b><span>調べた情報には、出典を添えてお伝えします。</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="news" aria-labelledby="h-news">
+  <div class="in">
+    <h2 class="h2" id="h-news">お知らせ</h2>
+    <ul>
+      <li><time>準備中</time><span><span class="chip">準備中</span>いまは、紹介するモノの選び方と、最初のテーマを準備しています。</span></li>
+      <li><time>2026.12</time><span>モノエラのページを公開しました。</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="in"><b>運営：<a href="company.html">LivingProof</a>　<a href="privacy.html">プライバシーポリシー</a></b><span>お問い合わせ：<span style="user-select:all">livingproof.aiteam@gmail.com</span>　商品写真はイメージです</span></div></footer>
+
+<script>
+/* Riku's notes are data: add one entry to notes.json and it appears; the first entry is the large one.
+   While notes.json is empty, the "準備しています" card stays. */
+(function(){
+  var SAMPLE=[
+    {date:'2026-01',title:'デスクまわりを、心地よく。',url:'monoera-article.html',lead:'仕事や作業に集中できる、心地よいデスク環境のつくり方と、選んだアイテムを紹介します。',image:'img/mo-n1.jpg',url:''},
+    {date:'2026-01',title:'やさしい灯りで集中しやすく',tag:'集中をサポート',image:'img/mo-n2.jpg',url:''},
+    {date:'2026-01',title:'グリーンで、気分まで整う',tag:'空間を心地よく',image:'img/mo-n3.jpg',url:''}
+  ];
+  var box=document.getElementById('notebox');
+  function el(t,c,x){var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;}
+  function pic(c,src){var d=el('div',c); if(src) d.style.backgroundImage='url("'+String(src).replace(/"/g,'')+'")'; return d;}
+  function link(u){return u && (/^https:\/\//.test(u)||/^[a-z0-9\-]+\.html$/.test(u)) ? u : '#notes';}
+  function render(items,sample){
+    items=(items||[]).filter(function(n){return n&&n.title;}).sort(function(a,b){return String(b.date).localeCompare(String(a.date));});
+    if(!items.length) return;
+    document.getElementById('notes-sample').hidden=!sample;
+    box.textContent='';
+    var f=items[0], feat=el('article','feature'), p=pic('pic',f.image);
+    if(sample) p.appendChild(el('small','','記事・商品イメージ'));
+    var b=el('div'); b.appendChild(el('h3','',f.title)); if(f.lead) b.appendChild(el('p','',f.lead));
+    var a=el('a','btn','選んだ理由を読む'); a.href=link(f.url); b.appendChild(a);
+    feat.appendChild(p); feat.appendChild(b); box.appendChild(feat);
+    var side=el('div','side');
+    items.slice(1,4).forEach(function(n){var m=el('a','mini'); m.href=link(n.url); m.appendChild(pic('pic',n.image)); var t=el('div'); t.appendChild(el('b','',n.title)); if(n.tag) t.appendChild(el('i','',n.tag)); m.appendChild(t); side.appendChild(m);});
+    if(side.children.length) box.appendChild(side); else box.style.gridTemplateColumns='1fr';
+  }
+  if(location.hash==='#notes-sample'){ render(SAMPLE,true); return; }
+  fetch('notes.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[];}).then(function(d){render(Array.isArray(d)?d:[],false);}).catch(function(){});
+})();
+</script>
+</body>
+</html>

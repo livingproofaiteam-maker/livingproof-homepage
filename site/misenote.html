@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ミセノテ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Klee+One:wght@600&display=swap">
+<style>
+/* Layout follows the BOSS's second design image: full-bleed bands with diagonal cuts.
+   Cream hero with a café photo, a dark-green Kai band with his portrait, numbered service rows,
+   a four-step flow, a news list, and an orange closing band. */
+:root{
+  --green:#005B57;
+  --green-dk:#00413e;
+  --orange:#F47A14;
+  --orange-dk:#e05f00;
+  --cream:#fbf5ec;
+  --cream2:#f4ece0;
+  --ink:#1d2a28;
+  --muted:#5b6663;
+  --line:#e7dccb;
+  --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --hand:"Klee One","Hiragino Maru Gothic ProN",cursive;
+  color-scheme:light;
+}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.85;letter-spacing:.02em}
+img{max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.in{max-width:68rem;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.nw{white-space:nowrap}
+.draft{background:#fff3c4;color:#5b4300;font-size:.76rem;text-align:center;padding-block:5px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(90deg,var(--orange),var(--orange-dk));color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:15px 32px;font-size:1.05rem;box-shadow:0 6px 16px #f47a1440}
+.btn::after{content:"→";font-weight:700}
+.eyebrow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.98rem}
+.eyebrow::before{content:"";width:5px;height:1.15em;background:var(--orange)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--cream)}
+.hero .photo{position:relative;aspect-ratio:4/3;max-width:100%;background:url("img/m-hero.jpg") center/cover no-repeat}
+.hero .photo .tag{position:absolute;right:12px;bottom:12px;background:#fffffff0;font-size:.72rem;border-radius:999px;padding:2px 10px}
+.hero .copy{position:relative;padding-block:26px 40px;display:grid;gap:16px}
+.hero .eyebrow{color:var(--green)}
+.hero h1{font-size:clamp(1.9rem,8vw,3.3rem);font-weight:900;color:var(--green)}
+.hero p{color:#3b4644;font-size:1.02rem}
+.topbar{position:absolute;inset:0 0 auto 0;z-index:3}
+.topbar .in{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+.topbar img{height:52px!important;width:auto;display:block;background:#fbf5ece6;border-radius:8px;padding:4px 8px}
+.topbar .btn{padding:9px 20px;font-size:.9rem;box-shadow:none}
+
+/* Kai band */
+.kai{background:var(--green);color:#fff;display:grid;position:relative;overflow:hidden}
+.kai .face{aspect-ratio:4/3;max-width:100%;background:url("img/kai-large.jpg") center 22%/cover no-repeat}
+.kai .say{padding-block:34px 40px;display:grid;gap:16px;position:relative}
+.kai .eyebrow{color:#fff}
+.kai h2{font-size:clamp(1.7rem,6.6vw,2.7rem);font-weight:900}
+.kai p{opacity:.92;font-size:1rem}
+.kai .hand{font-family:var(--hand);font-size:clamp(1.2rem,4.6vw,1.6rem);transform:rotate(-4deg);transform-origin:left;justify-self:start;padding-bottom:6px;background:linear-gradient(transparent 82%,var(--orange) 82%,var(--orange) 92%,transparent 92%)}
+.kai .note{font-size:.78rem;opacity:.75}
+
+/* services */
+.svc{padding-block:56px;background:var(--cream)}
+.svc .grid{display:grid;gap:28px}
+.svc h2{font-size:clamp(1.9rem,7vw,2.8rem);font-weight:900;color:var(--green);display:grid;gap:0}
+.svc h2 span:first-child{display:flex;align-items:center;gap:12px}
+.svc h2 span:first-child::before{content:"";width:6px;height:1em;background:var(--orange)}
+.svc .lead{color:var(--muted);margin-top:14px}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:7.5rem minmax(0,1fr);background:var(--cream2);min-height:6rem}
+.row .pic{background:center/cover no-repeat;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+.row .b{display:grid;grid-template-columns:auto 2.6rem minmax(0,1fr);gap:10px;align-items:center;padding:12px 14px}
+.row .no{color:var(--orange);font-weight:900;font-size:1.05rem;align-self:start}
+.row svg{width:2.4rem;height:2.4rem}
+.row h3{font-size:1.08rem;font-weight:900;color:var(--green)}
+.row p{font-size:.82rem;color:var(--muted);line-height:1.6}
+
+/* flow */
+.flow{background:#fffaf2;padding-block:40px;border-block:1px solid var(--line)}
+.flow .grid{display:grid;gap:22px;align-items:center}
+.flow h2{font-size:1.6rem;font-weight:900;color:var(--green);display:flex;align-items:center;gap:10px}
+.flow h2::before{content:"";width:5px;height:1em;background:var(--orange)}
+.flow .lead{color:var(--muted);font-size:.9rem;margin-top:6px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.steps li{display:grid;justify-items:center;gap:4px;position:relative}
+.steps li+li::before{content:"›";position:absolute;left:-8px;top:12px;color:var(--orange);font-weight:900;font-size:1.3rem}
+.steps svg{width:2.4rem;height:2.4rem}
+.steps b{color:var(--green);font-size:1rem;font-weight:900;border-bottom:4px solid #cfe5e1;padding-inline:6px}
+
+/* news */
+.news{padding-block:52px}
+.news h2{font-size:1.6rem;font-weight:900;color:var(--green);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.news h2::before{content:"";width:5px;height:1em;background:var(--orange)}
+.news ul{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px}
+.news li{display:grid;grid-template-columns:8.5rem 1fr;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);font-size:.94rem}
+.news li:last-child{border-bottom:0}
+.news time{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:.7rem;font-weight:700;border-radius:4px;padding:0 8px;margin-right:6px}
+.chip.plan{background:#fff0e0;color:#a24f00}.chip.now{background:#dff0ed;color:var(--green)}
+
+/* closing */
+.close{position:relative;overflow:hidden;background:linear-gradient(100deg,var(--orange) 0%,var(--orange-dk) 100%);color:#fff;display:grid}
+.close .cup{aspect-ratio:16/9;max-width:100%;background:url("img/m-cup.jpg") center/cover no-repeat}
+.close .b{padding-block:34px 40px;display:grid;gap:12px;justify-items:center;text-align:center}
+.close h2{font-size:clamp(1.4rem,5.4vw,2.2rem);font-weight:900}
+.close .btn{background:#fffaf2;color:var(--green);box-shadow:0 6px 16px #0002;margin-top:6px}
+.close .tbd{font-size:.74rem;color:#fff3c4}
+footer{background:var(--cream);padding-block:18px 26px;font-size:.82rem;color:var(--muted)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+footer img{height:32px!important;width:auto}
+
+@media (max-width:520px){.news li{grid-template-columns:1fr;gap:2px}.row{grid-template-columns:5.5rem minmax(0,1fr)}.row .b{grid-template-columns:auto minmax(0,1fr)}.row svg{display:none}}
+@media (min-width:880px){
+  .hero{min-height:34rem}
+  .hero .photo{position:absolute;inset:0 0 0 40%;aspect-ratio:auto}
+  .hero .photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--cream) 0%,#fbf5ec00 30%)}
+  .hero .copy{max-width:68rem;margin:0 auto;padding-block:120px 70px}
+  .hero .copy > *{max-width:30rem}
+  .kai{grid-template-columns:42% 58%}
+  .kai .face{aspect-ratio:auto;min-height:26rem}
+  .kai::before{content:"";position:absolute;inset:0 auto 0 calc(42% - 70px);width:140px;background:var(--green);transform:skewX(-12deg);z-index:1}
+  .kai .say{z-index:2;padding:60px 56px 56px 30px}
+  .svc .grid{grid-template-columns:1fr 1.5fr;align-items:center;gap:40px}
+  .row{grid-template-columns:15rem minmax(0,1fr)}
+  .flow .grid{grid-template-columns:1fr 2fr}
+  .close{grid-template-columns:32% 68%}
+  .close .cup{aspect-ratio:auto;min-height:15rem;clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+  .close .b{padding:44px}
+}
+
+/* works: filled from works.json; hidden while it is empty */
+.works{padding-block:52px 10px}
+.works h2{font-size:1.6rem;font-weight:900;color:var(--green);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.works h2::before{content:"";width:5px;height:1em;background:var(--orange)}
+.works .lead{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.wfilter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.wfilter button{font:inherit;font-size:.82rem;font-weight:700;border:1px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:3px 14px;cursor:pointer}
+.wfilter button[aria-pressed="true"]{background:var(--green);color:#fff}
+.wgrid{display:grid;gap:16px}
+.work{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.work .pic{aspect-ratio:16/10;max-width:100%;background:#efe6d8 center/cover no-repeat;position:relative}
+.work .kind{position:absolute;left:10px;top:10px;background:#fff;font-size:.72rem;font-weight:700;border-radius:4px;padding:1px 8px;color:var(--green)}
+.work .kind.client{background:var(--orange);color:#fff}
+.work .b{padding:14px 16px 18px;display:grid;gap:8px;align-content:start}
+.work .meta{font-size:.76rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
+.work h3{font-size:1.05rem;font-weight:900;color:var(--green)}
+.work dl{margin:0;display:grid;gap:6px;font-size:.86rem}
+.work dt{font-size:.72rem;font-weight:700;color:var(--orange)}
+.work dd{margin:0}
+.work .tags{display:flex;flex-wrap:wrap;gap:4px}
+.work .tags span{font-size:.7rem;background:#f2ede4;border-radius:4px;padding:0 8px}
+.work a.more{font-size:.84rem;font-weight:700;color:var(--green)}
+.wsample{font-size:.78rem;color:#a24f00;background:#fff1e2;border-radius:6px;padding:6px 10px;margin-bottom:14px}
+@media (min-width:760px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="draft">下書き（公開前）：ご相談の窓口は確認待ちです。</div>
+
+<header class="hero">
+  <div class="topbar"><div class="in">
+    <a href="index.html" aria-label="LivingProof 本部へ"><img src="img/misenote_horizontal_color.svg" alt="ミセノテ" width="1200" height="300"></a>
+    <a class="btn" href="#contact">相談する</a>
+  </div></div>
+  <div class="photo" role="img" aria-label="カフェの机に置かれたノートパソコンとスマホ。お店のホームページとLINEの画面"><span class="tag">制作イメージ</span></div>
+  <div class="in copy">
+    <span class="eyebrow">LINE・WEB制作と運用</span>
+    <h1><span class="nw">お店の「困った」に、</span><br><span class="nw">頼れる手を。</span></h1>
+    <p>何をつくるか、その前に。<br>お店のことを聞かせてください。</p>
+    <div><a class="btn" href="#contact">カイに相談してみる</a></div>
+  </div>
+</header>
+
+<main>
+<section class="kai" aria-labelledby="h-kai">
+  <div class="face" role="img" aria-label="AI担当のカイ"></div>
+  <div class="say">
+    <span class="eyebrow">AI担当 カイ</span>
+    <h2 id="h-kai">それ、本当に<br>お店のためになりますか？</h2>
+    <p>つくることがゴールになっていたら、もったいないです。まずは、何に困っているのか聞かせてください。</p>
+    <span class="hand">ちょっと口うるさい、お店の味方。</span>
+    <span class="note">カイはAIの社員です。料金や契約など大事なことは、人が確かめてから進めます。</span>
+  </div>
+</section>
+
+<section class="svc" aria-labelledby="h-svc">
+  <div class="in grid">
+    <div>
+      <h2 id="h-svc"><span>つくる前に、</span><span>話を聞く。</span></h2>
+      <p class="lead">お店の状況や想いをていねいに伺い、いま必要な形を一緒に考えます。</p>
+    </div>
+    <div class="rows">
+      <article class="row"><div class="pic" style="background-image:url('img/m-s1.jpg')"></div><div class="b"><span class="no">01</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6C11 6 4 12 4 19c0 5 3 9 8 11l-1 5 6-4h3c9 0 16-6 16-13S29 6 20 6z" fill="none" stroke="#005B57" stroke-width="2.4"/><text x="20" y="23" text-anchor="middle" font-size="8" font-weight="900" fill="#005B57" font-family="sans-serif">LINE</text></svg><div><h3>LINEを整える</h3><p>お客さまと、もっと気軽につながれるように。</p></div></div></article>
+      <article class="row"><div class="pic" style="background-image:url('img/m-s2.jpg')"></div><div class="b"><span class="no">02</span><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="16" rx="2" fill="none" stroke="#005B57" stroke-width="2.4"/><path d="M4 30h32" stroke="#005B57" stroke-width="2.4"/></svg><div><h3>ホームページをつくる</h3><p>お店の魅力や想いが、しっかり伝わる場所を。</p></div></div></article>
+      <article class="row"><div class="pic" style="background-image:url('img/m-s3.jpg')"></div><div class="b"><span class="no">03</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M32 20a12 12 0 1 1-3.5-8.5M32 8v6h-6" fill="none" stroke="#005B57" stroke-width="2.4"/></svg><div><h3>公開後も支える</h3><p>つくって終わりにせず、更新や改善を続けて長く役立つ状態を保ちます。</p></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="flow" aria-labelledby="h-flow">
+  <div class="in grid">
+    <div><h2 id="h-flow">制作の流れ</h2><p class="lead">ご相談から運用まで、シンプルでわかりやすい流れです。</p></div>
+    <ol class="steps">
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7C12 7 6 12 6 18c0 4 2 7 6 9l-1 6 6-4h3c8 0 14-5 14-11S28 7 20 7z" fill="none" stroke="#005B57" stroke-width="2.4"/></svg><b>相談</b></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8a9 9 0 0 0-5 16v4h10v-4a9 9 0 0 0-5-16zM16 32h8" fill="none" stroke="#005B57" stroke-width="2.4"/></svg><b>ご提案</b></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="16" rx="2" fill="none" stroke="#005B57" stroke-width="2.4"/><path d="M4 30h32" stroke="#005B57" stroke-width="2.4"/></svg><b>制作</b></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M31 18a11 11 0 0 0-20-5M9 22a11 11 0 0 0 20 5M11 7v6h6M29 33v-6h-6" fill="none" stroke="#005B57" stroke-width="2.4"/></svg><b>運用</b></li>
+    </ol>
+  </div>
+</section>
+
+<section class="works" id="works" aria-labelledby="h-works" hidden>
+  <div class="in">
+    <h2 id="h-works">制作実績</h2>
+    <p class="lead">お店の困りごとに、どう向き合い、何が変わったか。お店の許可をいただいたものだけを載せています。</p>
+    <p class="wsample" id="works-sample" hidden>これは表示の見本です。中身は架空で、実際のお店とは関係ありません。</p>
+    <div class="wfilter" id="works-filter" role="group" aria-label="種類で絞り込む"></div>
+    <div class="wgrid" id="works-list"></div>
+  </div>
+</section>
+
+<section class="news" aria-labelledby="h-news">
+  <div class="in">
+    <h2 id="h-news">お知らせ</h2>
+    <ul>
+      <li><time>2026年1月（予定）</time><span><span class="chip plan">予定</span>少数のお店から、先行してご相談をお受けする予定です。</span></li>
+      <li><time>2026.12</time><span><span class="chip now">準備中</span>いまは準備中です。お店とお客さまをつなぐLINEの窓口を、社内で試しています。</span></li>
+      <li><time>2026.12</time><span>ミセノテのページを公開しました。</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<section class="close" id="contact" aria-labelledby="h-close">
+  <div class="cup" role="img" aria-label="窓辺のテーブルに置かれたコーヒーカップ"></div>
+  <div class="b">
+    <h2 id="h-close">まだ、うまく説明できなくても大丈夫。</h2>
+    <p>その「どうしよう」から、一緒に考えます。</p>
+    <a class="btn" href="#contact">カイに相談してみる</a>
+    <span class="tbd">（下書き：ご相談の窓口は、BOSS が決めてから入れます）</span>
+  </div>
+</section>
+<footer>
+  <div class="in">
+    <img src="img/misenote_horizontal_color.svg" alt="ミセノテ" width="1200" height="300">
+    <span>運営：<a href="company.html">LivingProof</a>　<a href="privacy.html">プライバシーポリシー</a></span>
+  </div>
+</footer>
+<script>
+/* Works are data, not page code: add one entry to works.json and it appears here.
+   kind: "client" (お客様のお仕事) | "test" (社内テスト) | "self" (自主制作).
+   result: write only what was actually measured or confirmed; leave it empty otherwise. */
+(function(){
+  var KIND={client:'お客様のお仕事',test:'社内テスト',self:'自主制作'};
+  var SAMPLE=[
+    {date:'2026-02',kind:'client',title:'町のカフェ「〇〇」のLINE（見本）',industry:'カフェ',services:['LINE'],problem:'予約の電話に、営業中は出られなかった。',work:'LINEに予約と、よくある質問の入り口をつくりました。',result:'',image:'img/m-s1.jpg',url:''},
+    {date:'2026-01',kind:'test',title:'整体院を想定したホームページ（見本）',industry:'整体院',services:['ホームページ'],problem:'初めての方が、何をしてくれる所か分からない。',work:'施術の流れと料金を、スマホで見やすい1ページにまとめました。',result:'',image:'img/m-s2.jpg',url:''},
+    {date:'2026-01',kind:'self',title:'ミセノテのページ（見本）',industry:'自社',services:['ホームページ'],problem:'',work:'このページそのものです。',result:'',image:'img/m-hero.jpg',url:''}
+  ];
+  var sec=document.getElementById('works'), list=document.getElementById('works-list'), bar=document.getElementById('works-filter');
+  function el(t,c,x){var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;}
+  function render(items,sample){
+    items=(items||[]).filter(function(w){return w && w.title;}).sort(function(a,b){return String(b.date).localeCompare(String(a.date));});
+    if(!items.length){sec.hidden=true; return;}
+    sec.hidden=false; document.getElementById('works-sample').hidden=!sample;
+    var kinds=[]; items.forEach(function(w){ if(KIND[w.kind] && kinds.indexOf(w.kind)<0) kinds.push(w.kind); });
+    bar.textContent=''; bar.hidden=kinds.length<2;
+    var cur='all';
+    function draw(){
+      list.textContent='';
+      items.filter(function(w){return cur==='all'||w.kind===cur;}).forEach(function(w){
+        var a=el('article','work'), pic=el('div','pic');
+        if(w.image) pic.style.backgroundImage='url("'+String(w.image).replace(/"/g,'')+'")';
+        var k=el('span','kind'+(w.kind==='client'?' client':''),KIND[w.kind]||''); if(KIND[w.kind]) pic.appendChild(k);
+        var b=el('div','b'), meta=el('div','meta');
+        if(w.date) meta.appendChild(el('span','',String(w.date).replace('-','.')));
+        if(w.industry) meta.appendChild(el('span','',w.industry));
+        b.appendChild(meta); b.appendChild(el('h3','',w.title));
+        var dl=el('dl');
+        [['困りごと',w.problem],['やったこと',w.work],['変わったこと',w.result]].forEach(function(r){ if(r[1]){ dl.appendChild(el('dt','',r[0])); dl.appendChild(el('dd','',r[1])); } });
+        b.appendChild(dl);
+        if(w.services&&w.services.length){var t=el('div','tags'); w.services.forEach(function(x){t.appendChild(el('span','',x));}); b.appendChild(t);}
+        if(w.url && /^https:\/\//.test(w.url)){var m=el('a','more','くわしく見る ›'); m.href=w.url; m.target='_blank'; m.rel='noopener'; b.appendChild(m);}
+        a.appendChild(pic); a.appendChild(b); list.appendChild(a);
+      });
+    }
+    [['all','すべて']].concat(kinds.map(function(k){return [k,KIND[k]];})).forEach(function(f){
+      var bt=el('button','',f[1]); bt.type='button'; bt.setAttribute('aria-pressed',f[0]===cur?'true':'false');
+      bt.addEventListener('click',function(){cur=f[0]; bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');}); bt.setAttribute('aria-pressed','true'); draw();});
+      bar.appendChild(bt);
+    });
+    draw();
+  }
+  if(location.hash==='#works-sample'){ render(SAMPLE,true); setTimeout(function(){sec.scrollIntoView();},50); return; }
+  fetch('works.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[];}).then(function(d){render(Array.isArray(d)?d:(d&&d.works)||[],false);}).catch(function(){sec.hidden=true;});
+})();
+</script>
+</body>
+</html>

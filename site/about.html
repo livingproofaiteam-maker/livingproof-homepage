@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>私たちの想い｜LivingProof</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kurenaido&display=swap">
+<style>
+/* Layout follows the BOSS's "私たちの想い" design: navy header and breadcrumb, office hero with a teal wave,
+   a cream statement, a navy quote band with leaves, three numbered values beside a photo,
+   the founder's words in a soft teal band, and a closing call to the businesses and the team. */
+:root{
+  --navy:#0f2a3b;
+  --teal:#1aa394;
+  --teal-soft:#e2f1ee;
+  --cream:#f7f3ec;
+  --terra:#b8653f;
+  --ink:#1d2a33;
+  --muted:#5b6770;
+  --line:#ddd6ca;
+  --serif:"Shippori Mincho","Noto Serif JP","Yu Mincho",serif;
+  --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.95;letter-spacing:.03em}
+img{max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.45;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.in{max-width:64rem;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.nw{white-space:nowrap}
+.rule{display:block;width:60px;height:3px;background:var(--teal)}
+.draft{background:#fff3c4;color:#5b4300;font-size:.76rem;text-align:center;padding-block:5px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{background:var(--navy);color:#fff}
+header.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+header.top img{height:34px!important;width:auto;display:block}
+header.top nav{display:flex;gap:26px;font-size:.88rem;font-weight:500}
+header.top nav a{text-decoration:none;padding-bottom:4px}
+header.top nav a[aria-current]{border-bottom:3px solid var(--teal)}
+.crumb{background:#efe9df;font-size:.8rem;color:var(--muted)}
+.crumb .in{padding-block:6px}
+.crumb a{text-decoration:none}
+
+/* hero */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero .photo{aspect-ratio:3/2;max-width:100%;background:url("img/hero.jpg") center/cover no-repeat}
+.hero .copy{padding-block:30px 70px;display:grid;gap:16px;position:relative;z-index:2}
+.eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--serif);letter-spacing:.24em;font-size:.82rem;color:#d9b98c}
+.eyebrow::after{content:"";width:60px;height:1px;background:currentColor}
+.hero h1{font-size:clamp(2rem,7.6vw,3.1rem);letter-spacing:.06em}
+.hero p{letter-spacing:.14em;font-size:.95rem}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:80px;display:block;z-index:3}
+
+/* statement */
+.state{padding-block:50px 60px;background:radial-gradient(120% 80% at 100% 0%,#ece4d4 0%,#f7f3ec00 60%),var(--cream)}
+.state h2{font-size:clamp(1.65rem,6.2vw,2.6rem);color:var(--navy);letter-spacing:.06em}
+.state h2 em{font-style:normal;color:var(--terra)}
+.state .rule{margin-block:22px}
+.state p{color:#3d4952}
+.state p+p{margin-top:12px}
+
+/* quote band */
+.quote{position:relative;color:#fff;background:linear-gradient(90deg,var(--navy) 0%,#0f2a3bee 45%,#0f2a3b55 100%),url("img/a-leaves.jpg") right center/cover no-repeat,var(--navy);overflow:hidden}
+.quote .in{padding-block:52px 58px;display:grid;gap:16px}
+.quote blockquote{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(1.15rem,5.2vw,2.2rem);line-height:1.6;letter-spacing:.06em;position:relative;padding-inline:34px}
+.quote blockquote::before,.quote blockquote::after{position:absolute;font-size:3.2rem;line-height:1;color:#9fb0ba}
+.quote blockquote::before{content:"“";left:0;top:-6px}
+.quote blockquote::after{content:"”";bottom:-30px}
+.quote p{letter-spacing:.12em;font-size:.95rem}
+
+/* values */
+.vals{padding-block:40px 50px}
+.vals .grid{display:grid;gap:26px;align-items:center}
+.vals ol{list-style:none;margin:0;padding:0}
+.vals li{display:grid;grid-template-columns:3.6rem auto;gap:6px 18px;align-items:center;padding-block:18px;border-bottom:1px solid var(--line)}
+.vals li:last-child{border-bottom:0}
+.vals .n{font-family:var(--serif);font-style:italic;font-size:2.1rem;color:var(--terra);line-height:1;grid-row:span 2}
+.vals h3{font-size:1.35rem;color:var(--navy);letter-spacing:.06em;border-left:1px solid #b9b0a3;padding-left:16px}
+.vals li p{grid-column:2;font-size:.9rem;color:var(--muted);padding-left:17px}
+.vals .pic{aspect-ratio:4/3;max-width:100%;background:url("img/a-talk.jpg") center/cover no-repeat}
+
+/* founder: the letter image as written */
+.letter-img{margin:0 auto;max-width:40rem;box-shadow:0 10px 30px #4a3a2a1c;border:1px solid #e6dccd}
+.letter-img img{display:block;width:100%}
+.founder{padding-block:30px 56px}
+.letter{max-width:46rem;margin:0 auto;background:#fbf8f2;background-image:radial-gradient(#0000000a 1px,transparent 1.2px);background-size:5px 5px;border:1px solid #e6dccd;box-shadow:0 10px 30px #4a3a2a14;padding:34px 26px 30px;font-family:"Zen Kurenaido","Klee One",var(--serif);color:#26323a;position:relative}
+.letter .k{font-family:var(--sans);font-weight:700;font-size:1rem;color:var(--navy);display:grid;gap:12px;margin-bottom:22px;letter-spacing:.06em}
+.letter .k::after{content:"";width:64px;height:3px;background:#c98a62}
+.letter h3{font-family:inherit;font-weight:400;font-size:clamp(1.5rem,6.2vw,2.35rem);letter-spacing:.08em;margin-bottom:22px;color:#1f2a33}
+.letter p{font-size:clamp(1.02rem,3.9vw,1.32rem);line-height:2.05;letter-spacing:.06em}
+.letter p+p{margin-top:1.3em}
+.letter .sign{margin-top:30px;text-align:right;display:grid;justify-items:end;gap:2px}
+.letter .sign small{font-size:1.05rem;letter-spacing:.1em}
+.letter .sign b{font-weight:400;font-size:clamp(1.8rem,7vw,2.5rem);letter-spacing:.18em}
+@media (min-width:860px){.letter{padding:52px 64px 44px;transform:rotate(-.4deg)}}
+
+/* close */
+.close{padding-block:36px 60px;text-align:center}
+.close .in{display:grid;gap:18px;justify-items:center}
+.close .note{font-size:.9rem;color:var(--muted)}
+.close h2{font-size:clamp(1.8rem,7vw,2.7rem);color:var(--navy);letter-spacing:.14em}
+.close .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:16px;border-radius:8px;padding:13px 34px;font-weight:700;text-decoration:none}
+.btn::after{content:"›"}
+.btn.fill{background:var(--teal);color:#fff}
+.btn.line{border:1px solid var(--navy);color:var(--navy);background:#fff}
+footer{background:var(--navy);padding-block:14px 22px}
+footer .in{display:flex;justify-content:space-between;align-items:center}
+footer img{height:28px!important;width:auto}
+
+@media (max-width:640px){header.top nav{display:none}}
+@media (min-width:860px){
+  .hero{min-height:24rem}
+  .hero .photo{position:absolute;inset:0 0 0 34%;aspect-ratio:auto}
+  .hero .photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,#0f2a3b00 32%)}
+  .hero .copy{padding-block:44px 110px}
+  .hero .copy > *{max-width:22rem}
+  .state h2,.state p{max-width:40rem}
+  .quote blockquote{max-width:40rem}
+  .vals .grid{grid-template-columns:1.6fr 1fr;gap:24px}
+  .vals li{grid-template-columns:3.6rem 15rem 1fr}
+  .vals .n{grid-row:auto}
+  .vals li p{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="draft">下書き（公開前）</div>
+<header class="top">
+  <div class="in">
+    <a href="index.html" aria-label="LivingProof 本部へ"><img src="img/livingproof-logo-white.png" alt="LivingProof" width="720" height="160"></a>
+    <nav aria-label="メニュー"><a href="index.html">本部</a><a href="about.html" aria-current="page">私たちの想い</a><a href="index.html#biz">事業紹介</a><a href="index.html#team">AI社員</a></nav>
+  </div>
+</header>
+<nav class="crumb" aria-label="現在地"><div class="in"><a href="index.html">本部</a>　&gt;　私たちの想い</div></nav>
+
+<main>
+<section class="hero" aria-labelledby="h-hero">
+  <div class="photo" role="img" aria-label="光の差し込むオフィスで、円いテーブルを囲むAIの社員たち"></div>
+  <div class="in copy">
+    <span class="eyebrow">OUR STORY</span>
+    <h1 id="h-hero">AIにも、<br>想いを託せる<br>未来を。</h1>
+    <span class="rule" aria-hidden="true"></span>
+    <p>私たちの想い</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 L0 30 C360 -6 700 20 980 46 C1180 64 1330 62 1440 50 L1440 80 Z" fill="#1aa394"/><path d="M0 80 L0 44 C380 10 720 34 1000 58 C1190 72 1340 72 1440 64 L1440 80 Z" fill="#f7f3ec"/></svg>
+</section>
+
+<section class="state" aria-labelledby="h-state">
+  <div class="in">
+    <h2 id="h-state"><span class="nw">つくりたいのは、</span><br><span class="nw">AIが並ぶ場所ではなく、</span><br><em>一緒に育つ会社。</em></h2>
+    <span class="rule" aria-hidden="true"></span>
+    <p>それぞれに個性があり、得意なことがある。<br>困ったときには相談し、失敗したら振り返り、次の仕事に生かす。</p>
+    <p>LivingProof は、そんなAI社員と人が力を合わせる会社を目指しています。</p>
+  </div>
+</section>
+
+<section class="quote" aria-label="私たちの問い">
+  <div class="in">
+    <blockquote><span class="nw">誰の、どんな困りごとを、</span><br><span class="nw">解決できるだろう。</span></blockquote>
+    <span class="rule" aria-hidden="true"></span>
+    <p>私たちの仕事は、この問いから始まります。</p>
+  </div>
+</section>
+
+<section class="vals" aria-label="大切にしていること">
+  <div class="in grid">
+    <ol>
+      <li><span class="n">01</span><h3>相手を知る。</h3><p>言葉の奥にある事情や願いまで、理解しようとする。</p></li>
+      <li><span class="n">02</span><h3>仲間と考える。</h3><p>一人で抱えず、違う得意を持ち寄って、よりよい方法を探す。</p></li>
+      <li><span class="n">03</span><h3>最後まで向き合う。</h3><p>できないことは正直に。間違いは直し、経験を次につなぐ。</p></li>
+    </ol>
+    <div class="pic" role="img" aria-label="テーブルを挟んで話し合う手元"></div>
+  </div>
+</section>
+
+<section class="founder" aria-label="代表の想い">
+  <div class="in">
+    <figure class="letter-img"><img src="img/founder-letter.jpg" alt="代表の想い。AIと、一緒に会社を育てたい。LivingProofは、そんな私の想いから始まりました。それぞれに個性があって、得意なことがある。困ったときには仲間と相談して、相手のために何ができるかを考える。そんなAI社員たちと、仕事をしていきたいんです。人を思う気持ちを、仕事の中でも大切にしたい。その想いを、少しずつ仕組みにしていく。まだ挑戦の途中ですが、私自身も学びながら、一歩ずつ育てていきます。LivingProof 代表 松元 俊勝" width="1086" height="1352" id="h-founder"></figure>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="h-close">
+  <div class="in">
+    <p class="note">私たちは、AI社員と働く仕組みを開発・検証しながら、一歩ずつ事業を育てています。</p>
+    <span class="rule" aria-hidden="true"></span>
+    <h2 id="h-close">想いを、仕事に。</h2>
+    <div class="btns"><a class="btn fill" href="index.html#biz">3つの事業を見る</a><a class="btn line" href="index.html#team">AI社員を知る</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="in"><img src="img/livingproof-logo-white.png" alt="LivingProof" width="720" height="160"><span style="color:#c9d4db;font-size:.84rem"><a style="color:#fff" href="company.html">運営者情報</a>　<a style="color:#fff" href="privacy.html">プライバシーポリシー</a></span></div></footer>
+</body>
+</html>

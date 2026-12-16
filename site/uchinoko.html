@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>うちのこ印</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="uchinoko.css">
+<style>
+/* Top page: a soft blob of paper over the sofa photo, Gachapin's taped print, three product images, Liv, a terracotta closing band. */
+.hero{position:relative;overflow:hidden;background:#efe1cc}
+.hero .photo{aspect-ratio:4/3;max-width:100%;background:url("img/u-hero.jpg") 60% center/cover no-repeat}
+.hero .copy{position:relative;z-index:2;padding-block:28px 36px;display:grid;gap:16px;justify-items:start}
+.hero h1{font-size:clamp(1.9rem,7.8vw,3.1rem);letter-spacing:.06em}
+.hero p{font-family:var(--serif);letter-spacing:.08em}
+
+.origin{padding-block:50px;position:relative}
+.origin .in{display:grid;gap:30px;align-items:center}
+.print{justify-self:center;margin:0;background:#fffdf8;padding:12px 12px 14px;box-shadow:0 6px 18px #5a3a2026;transform:rotate(-3deg);position:relative;width:min(17rem,78%)}
+.print::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:#e8dcc4cc;transform:rotate(3deg)}
+.print img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.origin h2{font-size:clamp(1.6rem,6.2vw,2.3rem);letter-spacing:.08em;border-left:1px solid var(--terra);padding-left:22px}
+.origin p{font-family:var(--serif);margin-top:16px;padding-left:23px}
+.origin a{font-family:var(--serif);font-size:.92rem;color:var(--terra);display:inline-block;margin:14px 0 0 23px}
+
+.make{padding-block:20px 50px}
+.make .ttl{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin-bottom:24px}
+.make .ttl::before,.make .ttl::after{content:"";height:1px;background:var(--sage);opacity:.7}
+.make h2{font-size:clamp(1.3rem,5.4vw,2rem);letter-spacing:.12em;text-align:center}
+.items{display:grid;gap:22px}
+.items figure{margin:0;position:relative}
+.items .pic{border-radius:10px;aspect-ratio:16/9;max-width:100%;background:center/cover no-repeat}
+.items figcaption{position:relative;margin:-18px auto 0;width:max-content;max-width:90%;background:#f8f1e6;box-shadow:0 2px 6px #5a3a2018;padding:4px 22px;font-family:var(--serif);font-size:.95rem}
+.plan{display:block;width:max-content;max-width:100%;margin:20px auto 0;background:#ece2d2;border-radius:999px;padding:3px 24px;font-family:var(--serif);font-size:.86rem;letter-spacing:.1em}
+
+.liv{background:linear-gradient(180deg,#f8f1e7,#f3e6d4);overflow:hidden}
+.liv .grid{display:grid}
+.liv .face{aspect-ratio:4/3;max-width:100%;background:url("img/liv-large.jpg") 42% 30%/cover no-repeat}
+.liv .txt{display:grid;gap:12px;padding-block:28px 40px}
+.liv .role{font-family:var(--serif);letter-spacing:.14em;font-size:.88rem}
+.liv h2{font-size:2.2rem;letter-spacing:.2em;border-bottom:2px solid var(--terra);justify-self:start;line-height:1.3}
+.liv .say{font-family:var(--serif);font-size:clamp(1.2rem,4.6vw,1.5rem)}
+.liv .more{font-family:var(--serif);color:var(--terra);font-size:.92rem}
+
+.close{background:linear-gradient(100deg,var(--terra),var(--terra-dk));color:#fff;border-radius:60% 40% 0 0/22px 18px 0 0;margin-top:-10px}
+.close .in{display:grid;gap:18px;padding-block:36px 30px}
+.close h2{color:#fff;font-size:clamp(1.4rem,5.6vw,2rem);letter-spacing:.08em}
+.close p{font-family:var(--serif);font-size:.92rem;opacity:.92}
+.close .brand{display:grid;gap:6px;justify-items:start}
+.close .brand img{height:56px!important;width:auto}
+.close .brand a{font-family:var(--serif);font-size:.92rem}
+
+@media (min-width:860px){
+  .hero{min-height:30rem}
+  .hero .photo{position:absolute;inset:0 0 0 34%;aspect-ratio:auto;background-position:center 30%}
+  .hero::before{content:"";position:absolute;z-index:1;left:-4%;top:-6%;width:58%;height:100%;background:#f8f1e7;border-radius:0 52% 48% 0/0 60% 40% 0}
+  .hero .copy{padding-block:74px 90px}
+  .hero .copy > *{max-width:27rem}
+  .origin .in{grid-template-columns:1fr 1.3fr}
+  .items{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .liv .grid{grid-template-columns:44% 56%;align-items:center}
+  .liv .face{aspect-ratio:auto;min-height:24rem}
+  .liv .txt{padding:40px max(18px,calc((100vw - 64rem)/2 + 18px)) 40px 48px}
+  .close .in{grid-template-columns:1fr auto;align-items:center}
+  .close .brand{border-left:1px solid #ffffff66;padding-left:40px;justify-items:center}
+}
+</style>
+</head>
+<body>
+<div class="draft">下書き（公開前）：ソファの写真と商品の写真は、デザイン画像から仮に切り出したものです。商品はまだ企画中です。</div>
+<header class="top">
+  <div class="in">
+    <a href="index.html" aria-label="LivingProof 本部へ"><img src="img/uchinoko_horizontal_color.svg" alt="うちのこ印" width="1200" height="300"></a>
+    <nav aria-label="メニュー"><a href="uchinoko-story.html">ブランドの想い</a><a href="#make">ものづくり</a><a href="uchinoko-liv.html">リヴとガチャピン</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h-hero">
+  <div class="photo" role="img" aria-label="ソファのブランケットの上で笑う犬"></div>
+  <div class="in copy">
+    <h1 id="h-hero"><span class="nw">うちの子の毎日に、</span><br><span class="nw">「これがいい」を。</span></h1>
+    <span class="rule" aria-hidden="true"></span>
+    <p>大切な家族を思う気持ちから、ものづくりを。</p>
+    <a class="btn" href="uchinoko-story.html">ブランドの想い</a>
+  </div>
+</section>
+
+<section class="origin" aria-labelledby="h-origin">
+  <div class="in">
+    <figure class="print"><img src="img/g-sky.jpg" alt="青空の下、草の上で笑うガチャピン" width="1400" height="1859" style="object-position:50% 40%"></figure>
+    <div>
+      <h2 id="h-origin">はじまりは、<br>ガチャピンとの暮らし。</h2>
+      <p>一緒に過ごす毎日の、小さな気づき。<br>そのひとつひとつを、ものづくりの種に。</p>
+      <a href="uchinoko-story.html">うちのこ印のはじまりを読む ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="make" id="make" aria-labelledby="h-make">
+  <div class="in">
+    <div class="ttl"><h2 id="h-make">かわいい。その先まで、考える。</h2></div>
+    <div class="items">
+      <figure><div class="pic" style="background-image:url('img/u-p1.jpg')" role="img" aria-label="肉球柄のブランケット（イメージ）"></div><figcaption>くつろぐ時間に</figcaption></figure>
+      <figure><div class="pic" style="background-image:url('img/u-p2.jpg')" role="img" aria-label="肉球の印の入った器（イメージ）"></div><figcaption>毎日のごはんに</figcaption></figure>
+      <figure><div class="pic" style="background-image:url('img/u-p3.jpg')" role="img" aria-label="散歩用のポーチ（イメージ）"></div><figcaption>一緒に出かける日に</figcaption></figure>
+    </div>
+    <span class="plan">商品イメージ・企画中</span>
+  </div>
+</section>
+
+<section class="liv" aria-labelledby="h-liv">
+  <div class="grid">
+    <div class="face" role="img" aria-label="AIクリエイターのリヴ"></div>
+    <div class="txt">
+      <span class="role">AIクリエイター</span>
+      <h2 id="h-liv">リヴ</h2>
+      <p class="say">「かわいいね、で終わらないものを。」</p>
+      <p>一緒に暮らす時間が、少し心地よくなるように。<br>使う場面を思い浮かべながら、ひとつずつ考えていきます。</p>
+      <p class="note">※このポートレートはAIで生成したイメージです。</p>
+      <a class="more" href="uchinoko-liv.html">リヴとガチャピンのこと ›</a>
+    </div>
+  </div>
+</section>
+
+<section class="news" aria-labelledby="h-news">
+  <div class="in">
+    <h2 id="h-news">お知らせ</h2>
+    <ul>
+      <li><time>準備中</time><span><span class="chip">企画中</span>いまは、最初の商品を企画しています。形になったら、ここでお知らせします。</span></li>
+      <li><time>2026.12</time><span>うちのこ印のページを公開しました。</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<section class="close" aria-labelledby="h-close">
+  <div class="in">
+    <div><h2 id="h-close">きみと過ごす、<br>何気ない今日を大切に。</h2><p>最初のものづくりを準備しています。</p></div>
+    <div class="brand"><img src="img/uchinoko_horizontal_white.svg" alt="うちのこ印" width="1200" height="300"><a href="company.html">運営：LivingProof</a><a href="privacy.html" style="font-size:.8rem">プライバシーポリシー</a><a href="uchinoko-legal.html" style="font-size:.8rem">特定商取引法の表記</a></div>
+  </div>
+</section>
+</body>
+</html>

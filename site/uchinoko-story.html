@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ブランドの想い｜うちのこ印</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="uchinoko.css">
+<style>
+/* Brand story: a diagonal hero with Gachapin running, the story beside three real photos, the question, a terracotta band. */
+.hero{position:relative;overflow:hidden}
+.hero .photo{aspect-ratio:4/3;max-width:100%;background:url("img/g-run.jpg") center 35%/cover no-repeat}
+.hero .copy{position:relative;z-index:2;padding-block:26px 34px;display:grid;gap:14px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--serif);letter-spacing:.26em;font-size:.82rem;color:var(--terra)}
+.eyebrow::after{content:"";width:56px;height:1px;background:currentColor}
+.hero h1{font-size:clamp(2rem,8vw,3.2rem);letter-spacing:.06em}
+.hero p{font-family:var(--serif);letter-spacing:.18em;color:var(--muted)}
+
+.story{padding-block:46px}
+.story .grid{display:grid;gap:28px}
+.story h2{font-size:clamp(1.6rem,6vw,2.2rem);letter-spacing:.06em}
+.story .rule{margin-block:18px}
+.story p{font-family:var(--serif);font-size:.98rem}
+.story p+p{margin-top:14px}
+.photos{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.photos figure{margin:0}
+.photos .big{grid-column:1/-1}
+.photos .pic{aspect-ratio:4/3;max-width:100%;background:center/cover no-repeat}
+.photos .big .pic{aspect-ratio:16/9}
+.photos figcaption{font-family:var(--serif);font-size:.86rem;margin-top:6px}
+
+.ask{position:relative;overflow:hidden;padding-block:40px 70px;background:linear-gradient(90deg,var(--paper) 40%,#f8f1e700 75%),url("img/g-clover.jpg") right bottom/cover no-repeat}
+.ask h2{font-size:clamp(1.6rem,6vw,2.3rem);letter-spacing:.08em}
+.ask .rule{margin-block:18px}
+.ask p{font-family:var(--serif);max-width:34rem}
+
+.band{background:var(--terra);color:#fff}
+.band .in{display:grid;gap:16px;padding-block:30px}
+.band h2{color:#fff;font-size:clamp(1.3rem,5.2vw,1.9rem);letter-spacing:.12em}
+.band p{font-family:var(--serif)}
+.band a{font-family:var(--serif);border-bottom:1px solid #fff;text-decoration:none;justify-self:start}
+.op{background:var(--paper);padding-block:14px 20px;font-family:var(--serif);font-size:.88rem}
+.op a{text-decoration:none}
+
+@media (min-width:860px){
+  .hero{min-height:32rem}
+  .hero .photo{position:absolute;inset:0 0 0 38%;aspect-ratio:auto;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+  .hero .copy{padding-block:60px 90px}
+  .hero .copy > *{max-width:24rem}
+  .story .grid{grid-template-columns:1fr 1.5fr;gap:44px;align-items:start}
+  .band .in{grid-template-columns:1fr auto;align-items:center}
+  .band .r{border-left:1px solid #ffffff77;padding-left:40px;display:grid;gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="draft">下書き（公開前）</div>
+<header class="top">
+  <div class="in">
+    <a href="uchinoko.html" aria-label="うちのこ印のトップへ"><img src="img/uchinoko_horizontal_color.svg" alt="うちのこ印" width="1200" height="300"></a>
+    <nav aria-label="メニュー"><a href="uchinoko-story.html" aria-current="page">ブランドの想い</a><a href="uchinoko.html#make">ものづくり</a><a href="company.html">LivingProof</a>　<a href="privacy.html">プライバシーポリシー</a>　<a href="uchinoko-legal.html">特定商取引法の表記</a></nav>
+  </div>
+</header>
+<nav class="crumb" aria-label="現在地"><div class="in"><a href="uchinoko.html">ホーム</a>　›　ブランドの想い</div></nav>
+
+<main>
+<section class="hero" aria-labelledby="h-hero">
+  <div class="photo" role="img" aria-label="芝生の上を笑顔で駆けてくるガチャピン"></div>
+  <div class="in copy">
+    <span class="eyebrow">OUR STORY</span>
+    <h1 id="h-hero">この笑顔を、<br>大切にしたい。</h1>
+    <p>うちのこ印の、はじまり。</p>
+  </div>
+</section>
+
+<section class="story" aria-labelledby="h-story">
+  <div class="in grid">
+    <div>
+      <h2 id="h-story">ガチャピンに、<br>本当にいいものを。</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p>ガチャピンのために、本当に良いと思えるものを探していました。</p>
+      <p>その中で、自分でも良いと思うものを、つくったり、紹介したりしたいと思うようになりました。</p>
+      <p>人間が「良い」と思うだけではなく、家族の一員であるワンちゃんやネコちゃんの目線で、良いものを考えたい。</p>
+      <p>それが、うちのこ印のはじまりです。</p>
+    </div>
+    <div class="photos">
+      <figure class="big"><div class="pic" style="background-image:url('img/g-sleep.jpg')" role="img" aria-label="眠るガチャピンの鼻先"></div><figcaption>すやすや眠る時間も。</figcaption></figure>
+      <figure><div class="pic" style="background-image:url('img/g-roll.jpg');background-position:center 60%" role="img" aria-label="芝生の上で転がるガチャピン"></div><figcaption>夢中になって遊ぶ時間も。</figcaption></figure>
+      <figure><div class="pic" style="background-image:url('img/g-smile2.jpg');background-position:center 40%" role="img" aria-label="芝生の上で、こちらを見上げて笑うガチャピン"></div><figcaption>一緒に過ごす、何気ない毎日も。</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ask" aria-labelledby="h-ask">
+  <div class="in">
+    <h2 id="h-ask">この子にとって、どうだろう。</h2>
+    <span class="rule" aria-hidden="true"></span>
+    <p>使いやすいだろうか。心地よく過ごせるだろうか。<br>一つの「良い」を押しつけず、その子の暮らしを想像する。<br>つくるときも、紹介するときも、この問いを大切にします。</p>
+  </div>
+</section>
+</main>
+
+<section class="band" aria-label="ものづくりの準備">
+  <div class="in">
+    <h2>ガチャピンを思う気持ちを、<br>ほかの家族の毎日にも。</h2>
+    <div class="r"><p>現在、最初のものづくりを準備しています。</p><a href="uchinoko.html">うちのこ印トップへ →</a></div>
+  </div>
+</section>
+<div class="op"><div class="in">運営　<a href="company.html">LivingProof</a></div></div>
+</body>
+</html>
